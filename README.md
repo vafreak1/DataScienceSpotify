@@ -18,6 +18,7 @@ Run them in order. Each one builds on the output of the one before.
 | `07_ft_transformer.ipynb` | FT-Transformer for tabular data |
 | `08_ensemble.ipynb` | Compares and combines the models and writes the submission |
 | `09_catboost_numeric.ipynb` | CatBoost experiment with the matched-split numeric features |
+| `10_catboost_hist_rank_blend.ipynb` | Refit both models on all labeled songs and reproduce the rank-blend submission |
 
 Shared code lives in `features.py` (feature building) and `utils.py` (loading data, baseline check, saving predictions).
 
@@ -29,6 +30,14 @@ is missing CatBoost, run `%pip install catboost` in a cell and restart the kerne
 The experiment uses dev fold 0 for early stopping and reports the 20% holdout ROC-AUC.
 It writes `results/catboost_numeric_metrics.csv` and the `catboost_numeric_*.csv`
 prediction files under `results/predictions/`.
+
+### Reproduce the rank-blend submission
+
+Run all cells in `10_catboost_hist_rank_blend.ipynb` with the three Kaggle CSVs
+in the repository root. The notebook uses the shared feature pipeline and fits
+CatBoost and HistGradientBoosting on the full labeled dataset. It creates
+`results/spotify_catboost_hist_rank_blend.csv` using 25% CatBoost and
+75% HistGradientBoosting percentile ranks.
 
 ## Data
 
@@ -51,6 +60,6 @@ Everything the notebooks produce is saved in `results/`:
 | FT-Transformer | 0.9678 |
 | **Gradient boosting** | **0.9706** |
 
-The ensembles did not beat gradient boosting by a meaningful margin, so the submission uses gradient boosting on its own.
+Notebook 08 selected HistGradientBoosting for its submission. The rank blend in notebook 10 scored **0.973** on Kaggle.
 
 All models use a "song key" (artist + cleaned title) that links re-releases of the same song; see the EDA section *Re-released songs*. It added +0.0008 AUC to gradient boosting on each of the 5 CV folds.
