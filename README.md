@@ -64,7 +64,7 @@ All models are trained on the same 80 % dev part and scored on the same 20 % val
 - **Every model clearly beats the baseline.** Artist popularity alone already gives 0.875, but the models add about +0.09 AUC.
   Most of that comes from the target encodings: the hit rate of the artist, label, album and song (see the permutation importance in notebook 06).
 - **Tree boosting is the best model type for this data.** Both boosting models (HistGB, CatBoost) beat the Random Forest,
-  logistic regression and the FT-Transformer. The neural network gets close, but it needs much more tuning and training time.
+  logistic regression and the FT-Transformer (this answers our quetion from the top, unfortunately). The neural network gets close, but it needs much more tuning and training time.
 - **CatBoost vs. HistGB.** CatBoost is slightly better (+0.0006). The gap is small, but a bootstrap check (resampling the validation songs 300 times)
   gives a 95 % interval of +0.0001 to +0.0011, so it is probably real. CatBoost builds simpler "symmetric" trees, which overfit less:
   its score was still rising at 2000 trees, so the final model uses 3000.
@@ -75,4 +75,5 @@ All models are trained on the same 80 % dev part and scored on the same 20 % val
   More data gives better target encodings, so the Kaggle score should be at or slightly above the validation AUC.
   For reference: a teammate's earlier submission (a 25/75 CatBoost + HistGB blend, also trained on 100 %) scored **0.973** on Kaggle.
 - **Song key.** All models use a "song key" (artist + cleaned title) that links re-releases of the same song; see the EDA section *Re-released songs*.
-  It added +0.0008 AUC to gradient boosting on each of the 5 CV folds.
+  It added +0.0008 AUC to gradient boosting on each of the 5 CV folds, small but something. 
+
