@@ -216,7 +216,7 @@ def build_features(fit_df, apply_dfs, all_rows, n_top_genres=150):
     X_fit = label_free(fit_df)
     X_apply = [label_free(df) for df in apply_dfs]
 
-    # target encodings for artist / label / album / song
+    # target encodings for artist / label / album / song1
     for col in TE_COLUMNS:
         fit_enc, apply_enc = target_encode(fit_df[col], y, folds, [df[col] for df in apply_dfs])
         X_fit[f"{col}_te"] = fit_enc
