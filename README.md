@@ -55,9 +55,8 @@ All models are trained on the same 80 % dev part and scored on the same 20 % val
 | Rank average of all 4 models (04–07) | 0.9691 | −0.0015 |
 | Rank average of HistGB + FT-Transformer | 0.9702 | −0.0004 |
 | Stacking (logistic regression on the 4 models) | 0.9705 | −0.0001 |
-| Rank average 50/50 of CatBoost + HistGB* | 0.9713 | +0.0003 |
-
-\* measured with a 2000-tree CatBoost (validation AUC 0.9710).
+| Rank average 25/75 of CatBoost + HistGB (teammate's Kaggle blend) | 0.9712 | −0.0001 |
+| Rank average 50/50 of CatBoost + HistGB | 0.9715 | +0.0002 |
 
 ### Interpretation
 
