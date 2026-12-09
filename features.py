@@ -133,14 +133,10 @@ def smoothed_hit_rate(keys, y, prior):
 
 
 def target_encode(fit_keys, fit_y, fit_folds, apply_keys_list):
-    """
-    Replace each category by its smoothed hit rate.
+    """Encode categories with smoothed hit rates.
 
-    - Rows of the fitting data get an OUT-OF-FOLD value: a row in fold k is encoded
-      with hit rates computed on the other 4 folds only. So a song never 'sees'
-      its own label - otherwise the model would learn to trust this feature far too much.
-    - Rows of other data (validation, test) are encoded with hit rates from ALL fitting rows.
-    - Unknown categories get the overall hit rate (prior).
+    Fitting rows use category counts from the other folds. Validation and test
+    rows use all fitting rows. Unseen categories get the overall fitting hit rate.
     """
     prior = fit_y.mean()
 
