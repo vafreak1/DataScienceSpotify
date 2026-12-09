@@ -76,3 +76,6 @@ All models are trained on the same 80 % dev part and scored on the same 20 % val
 - **Song key.** All models use a "song key" (artist + cleaned title) that links re-releases of the same song; see the EDA section *Re-released songs*.
   It added +0.0008 AUC to gradient boosting on each of the 5 CV folds, small but something. 
 
+## AI use
+
+We use AI to understand concepts and to help revise code and explanations.
